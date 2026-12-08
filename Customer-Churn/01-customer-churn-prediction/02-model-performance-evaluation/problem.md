@@ -1,64 +1,96 @@
-# Problem 2: Calculate Model Performance Metrics
+# Problem 2 — Model Performance Evaluation
 
-**Difficulty:** Medium | **Language:** Python | **Domain:** ML Evaluation
+We'll follow the same incremental, hands-on approach used for Customer Churn Preprocessing:
 
-## Business scenario
+- You implement the Python functions.
+- We validate them using automated tests.
+- I review your code and explain the underlying ML concepts.
+- We finish with interviewer questions and practical MLOps considerations.
 
-A churn prediction model evaluates 1,000 telecom customers.
+## 1. Create the exercise structure
+
+Inside your repository, create:
+
+```text
+mlops-hackerrank-practice/
+│
+├── 01-customer-churn-prediction/
+│   └── ...
+│
+└── 02-model-performance-evaluation/
+    ├── problem.md
+    ├── solution.py
+    ├── test_cases.py
+    └── run_checks.py
+```
+
+## 2. Understand the business scenario
+
+A telecom churn prediction model evaluates 1,000 customers.
+
+The model's predictions produce the following confusion matrix:
+
+| Actual / Predicted | Predicted churn | Predicted no churn |
+|---|---:|---:|
+| Actual churn | TP = 180 | FN = 70 |
+| Actual no churn | FP = 50 | TN = 700 |
+
+### Dataset overview
 
 | Metric | Value |
 |---|---:|
-| True Positive (TP) | 180 |
-| True Negative (TN) | 700 |
-| False Positive (FP) | 50 |
-| False Negative (FN) | 70 |
-| **Total** | **1,000** |
+| True positives (TP) | 180 |
+| True negatives (TN) | 700 |
+| False positives (FP) | 50 |
+| False negatives (FN) | 70 |
+| **Total customers** | **1,000** |
 
-## Problem statement
+The four metrics measure different aspects of classification performance.
 
-Implement Python functions to calculate Accuracy, Precision, Recall, and F1-score.
+| Metric | What it tells us |
+|---|---|
+| Accuracy | How many predictions were correct overall? |
+| Precision | Of customers predicted to churn, how many actually churned? |
+| Recall | Of customers who actually churned, how many did the model identify? |
+| F1-score | What is the harmonic mean of precision and recall? |
 
-\[
-Accuracy = \frac{TP+TN}{TP+TN+FP+FN}
-\]
+## 3. Verify the expected calculations
 
-\[
-Precision = \frac{TP}{TP+FP}
-\]
+Using the supplied values:
 
-\[
-Recall = \frac{TP}{TP+FN}
-\]
+| Metric | Calculation | Expected |
+|---|---|---:|
+| Accuracy | (180 + 700) / 1000 | 0.8800 |
+| Precision | 180 / (180 + 50) | 0.7826 |
+| Recall | 180 / (180 + 70) | 0.7200 |
+| F1-score | Harmonic mean of precision and recall | 0.7500 |
 
-\[
-F1 = \frac{2 \times Precision \times Recall}{Precision+Recall}
-\]
+Notice that these metrics are expressed as decimals between 0 and 1, not percentages.
 
-Round each metric to **4 decimal places**.
+## 4. Implementation approach
 
-## Expected output
+For this exercise, let's initially use **standard Python**, without Scikit-learn. The objective is to demonstrate that you understand the metric calculations.
 
-```text
-Accuracy: 0.8800
-Precision: 0.7826
-Recall: 0.7200
-F1 Score: 0.7500
-```
-
-## Function contract
-
-Implement these functions in `solution.py`:
+We'll implement one main function:
 
 ```python
-def calculate_accuracy(tp, tn, fp, fn): ...
-def calculate_precision(tp, fp): ...
-def calculate_recall(tp, fn): ...
-def calculate_f1_score(precision, recall): ...
-def calculate_metrics(tp, tn, fp, fn): ...
-def validate_counts(*counts): ...
+def calculate_metrics(tp, tn, fp, fn):
+    """
+    Calculate accuracy, precision, recall and F1-score.
+
+    Parameters:
+        tp: True positives
+        tn: True negatives
+        fp: False positives
+        fn: False negatives
+
+    Returns:
+        Dictionary containing all four metrics.
+    """
+    pass
 ```
 
-`calculate_metrics()` returns:
+Suggested output:
 
 ```python
 {
@@ -69,35 +101,47 @@ def validate_counts(*counts): ...
 }
 ```
 
-## Edge-case policy
+We'll use `round(value, 4)` for all four metrics.
 
-- If a metric's denominator is zero, return `0.0` for that metric.
-- If precision and recall are both zero, return `0.0` for F1-score.
-- Confusion-matrix counts must be non-negative integers. Reject negative, non-integer, or boolean values with `ValueError`.
-- Do not silently modify supplied inputs.
+## 5. Break the problem into incremental TODOs
 
-## Incremental TODOs
-
-| TODO | Task | Tests |
-|---|---|---:|
-| 1 | Accuracy | 3 |
-| 2 | Precision | 3 |
-| 3 | Recall | 3 |
-| 4 | F1-score | 3 |
+| TODO | Task | Tests planned |
+|---:|---|---:|
+| 1 | Calculate accuracy | 3 |
+| 2 | Calculate precision | 3 |
+| 3 | Calculate recall | 3 |
+| 4 | Calculate F1-score | 3 |
 | 5 | Integrate all metrics | 3 |
-| 6 | Validate inputs and edge cases | 4 |
+| 6 | Handle edge cases and invalid inputs | 4 |
 
-All tests are kept in one `tests/test_cases.py` file. The runner reports status by component.
+We'll keep one `solution.py`, one `test_cases.py`, and one `run_checks.py`, rather than creating separate files for each TODO.
 
-## Additional interviewer questions
+## 6. Your first task — TODO 1: Accuracy
 
-- What happens when `TP + FP = 0`?
-- Why might recall be more important than accuracy in churn prediction?
-- How would you select a classification threshold?
-- What happens if the dataset is highly imbalanced?
+Accuracy measures the proportion of all predictions that were correct.
 
-## Run checks
+For our dataset, the correct predictions are the true positives and true negatives.
 
-```powershell
-python run_checks.py
+\[
+Accuracy = \frac{TP+TN}{TP+TN+FP+FN}
+\]
+
+Your task is to implement:
+
+```python
+def calculate_accuracy(tp, tn, fp, fn):
+    """TODO 1: Calculate classification accuracy."""
+    pass
 ```
+
+Try these examples:
+
+| TP | TN | FP | FN | Expected accuracy |
+|---:|---:|---:|---:|---:|
+| 180 | 700 | 50 | 70 | 0.8800 |
+| 50 | 40 | 5 | 5 | 0.9000 |
+| 0 | 0 | 10 | 10 | 0.0000 |
+
+Consider this edge case: What should happen if all four inputs are zero? The denominator would be zero, so we need to decide how to handle it.
+
+Start by implementing `calculate_accuracy()`. Share your code, and we'll review it before moving to precision.
