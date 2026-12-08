@@ -1,27 +1,20 @@
-# Customer Churn Preprocessing — Local HackerRank Practice
+# Customer Churn — Incremental Test Template
 
-## Files
+Run from this folder:
 
-- `problem.md` — exercise statement, rules, constraints and expected output
-- `solution.py` — your editable implementation template
-- `test_cases.py` — functional and edge-case tests (leave unchanged)
-- `run_checks.py` — runs tests, validates the sample summary and measures runtime
-
-## Run
-
-Use Python 3. No third-party packages are required.
-
-```bash
-python run_checks.py
+```powershell
+python test_runner.py
 ```
 
-Initially, the tests will fail because `solution.py` contains a `NotImplementedError`.
-Write your implementation only in `solution.py`, then rerun the command.
+The runner executes component tests and full-pipeline integration tests. All tests live in one file: `tests/test_cases.py`.
 
-## Pass criteria
+Statuses:
+- PASS: all tests for the component passed.
+- FAIL: assertion mismatch.
+- NOT IMPLEMENTED: function raised `NotImplementedError`.
+- ERROR: unexpected exception.
+- BLOCKED: reserved for tests whose prerequisites are unavailable.
 
-1. All functional tests pass.
-2. The sample summary matches the required values.
-3. The 22,000-row local runtime check completes within 3 seconds.
+No status flags or hardcoded TODO completion messages are used. The runner determines status by executing tests.
 
-The runtime threshold is a local practice target and can vary by computer. HackerRank uses its own hidden tests and execution limits.
+Implement one function at a time in `solution.py`, rerun the same command, and watch its component status change. The complete pipeline tests will pass only when `preprocess_customers()` is integrated.
