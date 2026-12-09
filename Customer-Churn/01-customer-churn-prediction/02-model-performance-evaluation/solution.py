@@ -1,7 +1,8 @@
 """Implement the model evaluation functions incrementally."""
 
 def calculate_accuracy(tp, tn, fp, fn):
-    """TODO 1: Calculate accuracy, rounded to 4 decimal places.
+    """TODO 1: How many predictions were correct overall?
+               Calculate accuracy, rounded to 4 decimal places.               
     """
     # Step 1: Calculate total predictions
     # Step 2: Calculate correct predictions
@@ -18,21 +19,24 @@ def calculate_accuracy(tp, tn, fp, fn):
     
 
 def calculate_precision(tp, fp):
-    """TODO 2: Calculate precision, rounded to 4 decimal places."""
-    print("Calculating precision...")
+    """TODO 2: Of customers predicted to churn, how many actually churned?.
+               Calculate precision, rounded to 4 decimal places."""
+    # print("Calculating precision...")
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
     return round(precision, 4)
 
 
 def calculate_recall(tp, fn):
-    """TODO 3: Calculate recall, rounded to 4 decimal places."""
-    print("Calculating recall...")
+    """TODO 3: Of customers who actually churned, how many did the model identify?
+               Calculate recall, rounded to 4 decimal places."""
+    # print("Calculating recall...")
     recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
     return round(recall, 4)
 
 def calculate_f1_score(precision, recall):
-    """TODO 4: Calculate F1-score, rounded to 4 decimal places."""
-    print("Calculating F1-score...")
+    """TODO 4: What is the harmonic mean of precision and recall?
+    Calculate F1-score, rounded to 4 decimal places."""
+    # print("Calculating F1-score...")
     f1_score = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0.0
     return round(f1_score, 4)
 
