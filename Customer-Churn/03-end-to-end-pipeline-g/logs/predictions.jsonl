@@ -1,0 +1,4 @@
+{"customer_id": "C101", "model_version": "churn-20261209113914-bb197ffc", "churn_prediction": 1, "churn_probability": 0.9465, "prediction_time": "2026-12-09T13:53:55.813382+00:00"}
+{"customer_id": "C102", "model_version": "churn-20261209113914-bb197ffc", "churn_prediction": 0, "churn_probability": 0.0585, "prediction_time": "2026-12-09T13:53:55.815315+00:00"}
+{"customer_id": "C101", "model_version": "churn-20261209113914-bb197ffc", "churn_prediction": 1, "churn_probability": 0.9465, "prediction_time": "2026-12-09T13:56:24.402856+00:00"}
+{"customer_id": "C102", "model_version": "churn-20261209113914-bb197ffc", "churn_prediction": 0, "churn_probability": 0.1626, "prediction_time": "2026-12-09T13:56:24.405145+00:00"}
