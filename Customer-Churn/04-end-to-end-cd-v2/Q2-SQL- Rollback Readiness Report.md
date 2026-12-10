@@ -1,6 +1,6 @@
 # Q2. SQL: Rollback Readiness Report
 
-NCS ML Ops Engineer Test, section 2 of 27 (Database question). Suggested time: 20 minutes. Weight: 15%.
+ML Ops Engineer Test, Database question
 Allowed engines on the platform: mysql, oracle, tsql, db2, postgresql.
 
 ---

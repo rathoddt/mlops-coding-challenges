@@ -1,8 +1,6 @@
 # Q1. Customer Churn (Full Stack / Data Science)
 
-NCS ML Ops Engineer Test, section 1 of 27. Suggested time: 45 minutes. Weight: 35%.
-
-Contents: (A) candidate-facing material, (B) instructor-only material (scoring, hidden-test design, reference solution, data generator, test code).
+ML Ops Engineer Test
 
 ---
 
