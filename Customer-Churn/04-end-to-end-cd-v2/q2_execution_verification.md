@@ -48,7 +48,8 @@ for name, q in wrong.items():
 Run it:
 
 ```bash
-python3 verify_q2.py q2.md
+
+python .\verify_q2.py ".\Q2-SQL-Rollback-Readiness-Report.md"
 ```
 
 Expected output:
